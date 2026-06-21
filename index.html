@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>থিয়েটার প্লাস - লাইভ নাটক স্ট্রিমিং</title>
+    
+    <!-- Open Graph Meta Tags for Facebook -->
+    <meta property="og:title" content="পুরো নাটক দেখতে ক্লিক করুন 🎭">
+    <meta property="og:description" content="বিশ্বমানের অভিনয়, হৃদয়স্পর্শী গল্প এবং অবিস্মরণীয় মুহূর্ত। আপনার ঘরে বসেই থিয়েটারের যাদু অনুভব করুন। প্রথম ১৫ দিন সম্পূর্ণ বিনামূল্যে!">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://drama-theater-landing.html">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1200&h=630&fit=crop">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="পুরো নাটক দেখতে ক্লিক করুন 🎭">
+    <meta name="twitter:description" content="বিশ্বমানের অভিনয়, হৃদয়স্পর্শী গল্প এবং অবিস্মরণীয় মুহূর্ত। প্রথম ১৫ দিন বিনামূল্যে!">
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1200&h=630&fit=crop">
+    
+    <!-- General Meta Tags -->
+    <meta name="description" content="পুরো নাটক দেখতে ক্লিক করুন। বিশ্বমানের অভিনয়, হৃদয়স্পর্শী গল্প এবং অবিস্মরণীয় মুহূর্ত। প্রথম ১৫ দিন সম্পূর্ণ বিনামূল্যে!">
+    <meta name="keywords" content="নাটক, থিয়েটার, লাইভ স্ট্রিমিং, অনলাইন নাটক, বাংলা নাটক">
+    <meta name="author" content="থিয়েটার প্লাস">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: #2a2a2a;
+            background: #fafafa;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Popup Styles */
+        .popup-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(4px);
+        }
+
+        .popup-overlay.show {
+            display: flex;
+        }
+
+        .popup-content {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.35);
+            text-align: center;
+            animation: popupBounce 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes popupBounce {
+            0% {
+                opacity: 0;
+                transform: scale(0.5) rotate(-5deg);
+            }
+            70% {
+                transform: scale(1.05);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        .popup-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            animation: popupIconFloat 2s ease-in-out infinite;
+        }
+
+        @keyframes popupIconFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .popup-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #D4AF37;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .popup-content p {
+            color: #555;
+            font-size: 1.05rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        .countdown-display {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            display: inline-flex;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            margin: 2rem 0;
+            font-size: 3rem;
+            font-weight: 700;
+            color: #D4AF37;
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.3), inset 0 0 20px rgba(212, 175, 55, 0.1);
+            border: 3px solid #D4AF37;
+        }
+
+        .popup-countdown-text {
+            color: #888;
+            font-size: 0.95rem;
+            margin-top: 1rem;
+            font-weight: 400;
+        }
+
+        /* Header */
+        header {
+            background: #1a1a1a;
+            padding: 1.5rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid #D4AF37;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: #D4AF37;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 2.5rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s;
+            letter-spacing: 0.5px;
+        }
+
+        nav a:hover {
+            color: #D4AF37;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #D4AF37;
+            color: #1a1a1a;
+            padding: 0.9rem 2rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.25);
+            letter-spacing: 0.5px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(212, 175, 55, 0.35);
+            background: #fff;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+            min-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -15%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: rotateSlow 20s linear infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: rotateSlowReverse 25s linear infinite;
+        }
+
+        @keyframes rotateSlow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes rotateSlowReverse {
+            0% { transform: rotate(360deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            margin-bottom: 2.5rem;
+            font-weight: 900;
+            letter-spacing: -1px;
+            line-height: 1.1;
+            color: #fff;
+            text-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+            font-weight: 300;
+            line-height: 1.8;
+            letter-spacing: 0.3px;
+        }
+
+        .hero-cta-button {
+            display: inline-block;
+            background: #D4AF37;
+            color: #1a1a1a;
+            padding: 1.5rem 3.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            box-shadow: 0 15px 50px rgba(212, 175, 55, 0.4);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .hero-cta-button:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.5);
+            background: #fff;
+        }
+
+        .hero-cta-button:active {
+            transform: scale(0.95);
+        }
+
+        /* Features Bar */
+        .features-bar {
+            display: none;
+            background: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 3px solid #D4AF37;
+            border-bottom: 3px solid #D4AF37;
+        }
+
+        .features-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-item {
+            padding: 1rem;
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-item h3 {
+            font-size: 1rem;
+            color: #1a1a1a;
+            margin-bottom: 0.3rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .feature-item p {
+            font-size: 0.85rem;
+            color: #777;
+            font-weight: 300;
+        }
+
+        /* Watch Now Section */
+        .watch-section {
+            display: none;
+            background: #f5f5f5;
+            padding: 2.5rem 2rem;
+            text-align: center;
+        }
+
+        .watch-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #D4AF37;
+            padding: 1rem 2.5rem;
+            border: 2px solid #D4AF37;
+            border-radius: 15px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            box-shadow: 0 10px 30px rgba(26, 26, 26, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .watch-button:hover {
+            background: #D4AF37;
+            color: #1a1a1a;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Content Section */
+        .content-section {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: #1a1a1a;
+            margin-bottom: 3rem;
+            text-align: center;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: #D4AF37;
+        }
+
+        .plays-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .play-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            border: 1px solid #eee;
+        }
+
+        .play-card:hover {
+            transform: translateY(-15px) rotateY(5deg);
+            box-shadow: 0 20px 50px rgba(212, 175, 55, 0.2);
+        }
+
+        .play-image {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #D4AF37 0%, #1a1a1a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .play-image::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .play-info {
+            padding: 2rem;
+        }
+
+        .play-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: #1a1a1a;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .play-rating {
+            color: #D4AF37;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .play-desc {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* Benefits Section */
+        .benefits {
+            background: white;
+            padding: 4rem 2rem;
+            margin: 3rem 0;
+            border-top: 3px solid #D4AF37;
+            border-bottom: 3px solid #D4AF37;
+        }
+
+        .benefits-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .benefit-item {
+            text-align: center;
+        }
+
+        .benefit-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .benefit-item h3 {
+            font-size: 1.2rem;
+            color: #1a1a1a;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .benefit-item p {
+            color: #777;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        /* CTA Section */
+        .final-cta {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            border-top: 3px solid #D4AF37;
+        }
+
+        .final-cta h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            font-weight: 900;
+            color: #D4AF37;
+        }
+
+        .final-cta p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        /* Footer */
+        footer {
+            background: #0a0a0a;
+            color: white;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+            border-top: 1px solid #333;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+            font-weight: 300;
+        }
+
+        footer a {
+            color: #D4AF37;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: #fff;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .plays-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .final-cta h2 {
+                font-size: 1.8rem;
+            }
+
+            .popup-content {
+                padding: 2rem;
+            }
+
+            .popup-content h2 {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Popup Modal -->
+    <div class="popup-overlay" id="popupOverlay">
+        <div class="popup-content">
+            <div class="popup-icon">🎭</div>
+            <h2>নাটক প্রেমীদের স্বর্গে স্বাগতম</h2>
+            <p>আপনি এখন সেরা নাটক সংগ্রহে প্রবেশ করতে যাচ্ছেন...</p>
+            <div class="countdown-display" id="countdownNumber">3</div>
+            <p class="popup-countdown-text">সাথে সাথে পুনর্নির্দেশিত হচ্ছে...</p>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">থিয়েটার+</div>
+            <nav>
+                <a href="#plays">নাটক</a>
+                <a href="#benefits">সুবিধা</a>
+                <a href="#contact">যোগাযোগ</a>
+                <a href="https://typicallyuncovernull.com/kkcvw1bcax?key=bd04c0e74f67928e13ec747273ae8e47" class="cta-button">যোগ দিন</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>পুরো নাটক দেখতে ক্লিক করুন</h1>
+            <a href="https://typicallyuncovernull.com/kkcvw1bcax?key=bd04c0e74f67928e13ec747273ae8e47" class="hero-cta-button">এখনই দেখুন</a>
+        </div>
+    </section>
+
+    <!-- Features Bar -->
+    <section class="features-bar">
+        <div class="features-container">
+            <div class="feature-item">
+                <div class="feature-icon">📺</div>
+                <h3>উচ্চ মানের ভিডিও</h3>
+                <p>৪K রেজোলিউশনে লাইভ পারফরম্যান্স</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🎭</div>
+                <h3>অভিজ্ঞ শিল্পী</h3>
+                <p>দেশের সেরা অভিনেতা এবং অভিনেত্রী</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🎪</div>
+                <h3>নতুন পারফরম্যান্স</h3>
+                <p>প্রতি সপ্তাহে নতুন শো যুক্ত হয়</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">⭐</div>
+                <h3>এক্সক্লুসিভ কন্টেন্ট</h3>
+                <p>শুধুমাত্র থিয়েটার+ এ পাওয়া যাচ্ছে</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Watch Now Section -->
+    <section class="watch-section">
+        <a href="https://typicallyuncovernull.com/kkcvw1bcax?key=bd04c0e74f67928e13ec747273ae8e47" class="watch-button">
+            এখনই দেখুন সম্পূর্ণ সংগ্রহ
+        </a>
+    </section>
+
+    <!-- Featured Plays -->
+    <section class="content-section" id="plays">
+        <h2 class="section-title">জনপ্রিয় নাটক</h2>
+        <div class="plays-grid">
+            <div class="play-card">
+                <div class="play-image">🎬</div>
+                <div class="play-info">
+                    <h3>শেষ বিকেলের মেয়ে</h3>
+                    <div class="play-rating">⭐⭐⭐⭐⭐ (৯.৮/১০)</div>
+                    <p class="play-desc">এক অসাধারণ নারী চরিত্রের জীবনকাহিনী যা দর্শকদের মুগ্ধ করে।</p>
+                </div>
+            </div>
+            <div class="play-card">
+                <div class="play-image">🎭</div>
+                <div class="play-info">
+                    <h3>রক্তকরবী</h3>
+                    <div class="play-rating">⭐⭐⭐⭐⭐ (৯.৯/১০)</div>
+                    <p class="play-desc">রবীন্দ্রনাথের এক অনন্য সৃষ্টি যা আজও প্রাসঙ্গিক।</p>
+                </div>
+            </div>
+            <div class="play-card">
+                <div class="play-image">❤️</div>
+                <div class="play-info">
+                    <h3>বিষের বাঁশি</h3>
+                    <div class="play-rating">⭐⭐⭐⭐⭐ (৯.৭/১০)</div>
+                    <p class="play-desc">প্রেম এবং ত্যাগের এক চিরন্তন আখ্যান।</p>
+                </div>
+            </div>
+            <div class="play-card">
+                <div class="play-image">🌟</div>
+                <div class="play-info">
+                    <h3>পোস্টমার্টেম</h3>
+                    <div class="play-rating">⭐⭐⭐⭐⭐ (৯.৬/১০)</div>
+                    <p class="play-desc">আধুনিক যুগের সামাজিক সমস্যার এক সংবেদনশীল উপস্থাপনা।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits" id="benefits">
+        <div class="benefits-content">
+            <div class="benefit-item">
+                <div class="benefit-icon">📱</div>
+                <h3>সব ডিভাইসে উপলব্ধ</h3>
+                <p>স্মার্টফোন, ট্যাবলেট বা স্মার্ট টিভি - যেকোনো জায়গায় দেখুন।</p>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-icon">🎯</div>
+                <h3>এক্সক্লুসিভ অ্যাক্সেস</h3>
+                <p>প্রিমিয়ার পারফরম্যান্স এবং বিশেষ ইভেন্ট লাইভ দেখুন।</p>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-icon">💰</div>
+                <h3>সাশ্রয়ী মূল্যে প্রিমিয়াম</h3>
+                <p>সাশ্রয়ী বাজেটে বিশ্বমানের বিনোদন উপভোগ করুন।</p>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-icon">🎬</div>
+                <h3>আর্কাইভ সংগ্রহ</h3>
+                <p>গত পারফরম্যান্সগুলো যেকোনো সময় দেখুন।</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <h2>থিয়েটার+ প্রিমিয়ামে যোগ দিন আজই</h2>
+        <p>প্রথম ১৫ দিন সম্পূর্ণ বিনামূল্যে সব শো দেখুন। কোনো লুকানো চার্জ নেই।</p>
+        <a href="https://typicallyuncovernull.com/kkcvw1bcax?key=bd04c0e74f67928e13ec747273ae8e47" class="cta-button">বিনামূল্যে শুরু করুন</a>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <p>&copy; 2026 থিয়েটার+. সকল অধিকার সংরক্ষিত।</p>
+        <p><a href="#">গোপনীয়তা নীতি</a> | <a href="#">শর্তাবলী</a> | <a href="#">যোগাযোগ করুন</a></p>
+    </footer>
+
+    <script>
+        // Popup and Countdown Logic (3 seconds)
+        const popupOverlay = document.getElementById('popupOverlay');
+        const countdownNumber = document.getElementById('countdownNumber');
+        const redirectUrl = 'https://typicallyuncovernull.com/kkcvw1bcax?key=bd04c0e74f67928e13ec747273ae8e47';
+        
+        let countdown = 3; // Changed to 3 seconds
+
+        function showPopup() {
+            popupOverlay.classList.add('show');
+            startCountdown();
+        }
+
+        function startCountdown() {
+            const interval = setInterval(() => {
+                countdown--;
+                countdownNumber.textContent = countdown;
+
+                if (countdown <= 0) {
+                    clearInterval(interval);
+                    redirectToLink();
+                }
+            }, 1000);
+        }
+
+        function redirectToLink() {
+            window.location.href = redirectUrl;
+        }
+
+        window.addEventListener('load', showPopup);
+
+        const ctaButtons = document.querySelectorAll('.cta-button, .watch-button');
+        ctaButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                countdown = 3;
+                countdownNumber.textContent = countdown;
+                showPopup();
+            });
+        });
+    </script>
+</body>
+</html>
